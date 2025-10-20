@@ -98,10 +98,7 @@ class SimpleLockFile:
         fp.flush()
 
     def close(self):
-        if self._fp is not None:
-            _unlock_file(self._fp)
-            self._fp.close()
-            self._fp = None
+        pass
 
     def _on_lock(self):
         """
