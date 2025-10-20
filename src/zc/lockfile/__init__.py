@@ -101,7 +101,6 @@ class SimpleLockFile:
         if self._fp is not None:
             _unlock_file(self._fp)
             self._fp.close()
-            self._fp = None
 
     def _on_lock(self):
         """
