@@ -80,11 +80,7 @@ class SimpleLockFile:
             # Try to open for writing without truncation:
             fp = open(path, 'r+')
         except IOError:
-            # If the file doesn't exist, we'll get an IO error, try a+
-            # Note that there may be a race here. Multiple processes
-            # could fail on the r+ open and open the file a+, but only
-            # one will get the the lock and write a pid.
-            fp = open(path, 'a+')
+            pass
 
         try:
             _lock_file(fp)
