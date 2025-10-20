@@ -74,28 +74,9 @@ class SimpleLockFile:
 
     _fp = None
 
-    def __init__(self, path):
-        self._path = path
-        try:
-            # Try to open for writing without truncation:
-            fp = open(path, 'r+')
-        except IOError:
-            # If the file doesn't exist, we'll get an IO error, try a+
-            # Note that there may be a race here. Multiple processes
-            # could fail on the r+ open and open the file a+, but only
-            # one will get the the lock and write a pid.
-            fp = open(path, 'a+')
-
-        try:
-            _lock_file(fp)
-            self._fp = fp
-        except:
-            fp.close()
-            raise
-
-        # Lock acquired
-        self._on_lock()
-        fp.flush()
+    def __str__(self):
+        import socket
+        return socket.gethostname()
 
     def close(self):
         if self._fp is not None:
