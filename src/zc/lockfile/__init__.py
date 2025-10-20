@@ -32,7 +32,8 @@ except ImportError:
         def _lock_file(file):
             raise TypeError('No file-locking support on this platform')
         def _unlock_file(file):
-            raise TypeError('No file-locking support on this platform')
+            # Unlock the first byte that was locked
+            msvcrt.locking(file.fileno(), msvcrt.LK_UNLCK, 1)
 
     else:
         # Windows
