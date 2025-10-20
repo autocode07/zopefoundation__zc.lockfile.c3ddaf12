@@ -30,7 +30,10 @@ except ImportError:
         import msvcrt
     except ImportError:
         def _lock_file(file):
-            raise TypeError('No file-locking support on this platform')
+            try:
+                fcntl.flock(file.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except IOError:
+                raise LockError("Couldn't lock %r" % file.name)
         def _unlock_file(file):
             raise TypeError('No file-locking support on this platform')
 
